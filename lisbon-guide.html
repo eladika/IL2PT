@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך הגירה לליסבון | לישראלים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #e36b2d;
+    --accent2: #1a7f5c;
+    --accent3: #3b82f6;
+    --gold: #d4a843;
+    --red: #e53935;
+    --portugal-red: #b22222;
+    --portugal-green: #006600;
+    --radius: 14px;
+    --shadow: 0 4px 32px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d1117 0%, #1a0a00 40%, #0a1a0a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(227,107,45,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-flag {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-badge {
+    background: rgba(227,107,45,0.15);
+    border: 1px solid rgba(227,107,45,0.4);
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 0%, #e36b2d 60%, #d4a843 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #e36b2d, #d4591a);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(227,107,45,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(227,107,45,0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .hero-stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .nav-menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Heebo', sans-serif;
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(227,107,45,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(227,107,45,0.3);
+    border-radius: 50px;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .section-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    transition: all 0.3s;
+  }
+
+  .card:hover {
+    border-color: rgba(227,107,45,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .card-text { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* TOOL SECTION */
+  .tool-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .tool-header {
+    background: linear-gradient(135deg, rgba(227,107,45,0.15), rgba(212,168,67,0.1));
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .tool-header h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tool-body { padding: 2rem; }
+
+  .step-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .step-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+  }
+
+  .step-dot.active { background: var(--accent); transform: scale(1.3); }
+  .step-dot.done { background: var(--accent2); }
+
+  .question-block { display: none; }
+  .question-block.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .option-btn {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .option-btn:hover, .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(227,107,45,0.1);
+    color: var(--accent);
+  }
+
+  .input-field {
+    width: 100%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .input-field:focus { outline: none; border-color: var(--accent); }
+
+  .tool-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 50px;
+    height: 6px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+  }
+
+  /* RESULTS */
+  #results { display: none; }
+  #results.show { display: block; animation: fadeIn 0.5s ease; }
+
+  .result-score-ring {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) 0deg, var(--border) 0deg);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .result-score-inner {
+    width: 110px; height: 110px;
+    background: var(--surface);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  .score-num {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .score-label { font-size: 0.75rem; color: var(--text-muted); }
+
+  .result-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .result-card-title {
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .result-list { list-style: none; }
+  .result-list li {
+    padding: 0.4rem 0;
+    padding-right: 1.2rem;
+    position: relative;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .result-list li::before {
+    content: '←';
+    position: absolute;
+    right: 0;
+    color: var(--accent);
+  }
+
+  /* CHECKLIST */
+  .checklist-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .checklist-header {
+    background: var(--surface2);
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: background 0.2s;
+    user-select: none;
+  }
+
+  .checklist-header:hover { background: rgba(227,107,45,0.08); }
+
+  .checklist-header .arrow {
+    transition: transform 0.3s;
+    color: var(--text-muted);
+  }
+
+  .checklist-header.open .arrow { transform: rotate(180deg); }
+
+  .checklist-body {
+    padding: 1.5rem;
+    display: none;
+  }
+
+  .checklist-body.open { display: block; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-item input[type="checkbox"] { display: none; }
+
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    margin-top: 2px;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--accent2);
+    border-color: var(--accent2);
+  }
+
+  .check-item.checked .check-box::after { content: '✓'; color: white; font-size: 0.8rem; font-weight: 700; }
+  .check-item.checked .check-text { text-decoration: line-through; color: var(--text-muted); opacity: 0.6; }
+
+  .check-text { font-size: 0.95rem; flex: 1; }
+  .check-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+  .checklist-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .checklist-progress-text { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+
+  /* COST CALCULATOR */
+  .calc-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .calc-inputs { padding: 2rem; }
+  .calc-results {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .slider-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .slider-value {
+    background: rgba(227,107,45,0.15);
+    color: var(--accent);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(227,107,45,0.4);
+  }
+
+  .cost-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(48,54,61,0.4);
+    font-size: 0.95rem;
+  }
+
+  .cost-line:last-child { border-bottom: none; }
+  .cost-line-label { color: var(--text-muted); }
+  .cost-line-val { font-weight: 600; }
+
+  .cost-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    border-top: 2px solid var(--border);
+    margin-top: 0.5rem;
+  }
+
+  /* NEIGHBORHOODS */
+  .neighborhood-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(227,107,45,0.08);
+  }
+
+  .neighborhood-panel { display: none; }
+  .neighborhood-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; animation: fadeIn 0.3s ease; }
+
+  .neigh-info { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .neigh-info h3 { font-family: 'Frank Ruhl Libre', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .neigh-info .vibe { color: var(--accent); font-size: 0.9rem; margin-bottom: 1rem; }
+  .neigh-detail { margin: 0.7rem 0; font-size: 0.95rem; display: flex; gap: 0.5rem; }
+  .neigh-detail strong { min-width: 90px; color: var(--text-muted); font-weight: 500; }
+
+  .neigh-stats { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .stat-bar-group { margin-bottom: 1rem; }
+  .stat-bar-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem; display: flex; justify-content: space-between; }
+  .stat-bar-track { background: var(--border); border-radius: 50px; height: 8px; overflow: hidden; }
+  .stat-bar-fill { height: 100%; border-radius: 50px; transition: width 0.6s ease; }
+  .fill-green { background: var(--accent2); }
+  .fill-orange { background: var(--accent); }
+  .fill-blue { background: var(--accent3); }
+  .fill-gold { background: var(--gold); }
+
+  /* TIMELINE */
+  .timeline-wrap { position: relative; }
+
+  .timeline-line {
+    position: absolute;
+    right: 24px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--border));
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-right: 3.5rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    right: 16px;
+    top: 4px;
+    width: 18px; height: 18px;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .timeline-dot.past { background: var(--accent); }
+
+  .timeline-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    flex: 1;
+    transition: all 0.2s;
+  }
+
+  .timeline-content:hover { border-color: rgba(227,107,45,0.4); }
+
+  .timeline-time {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-title { font-weight: 700; margin-bottom: 0.5rem; }
+  .timeline-tasks { list-style: none; }
+  .timeline-tasks li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding: 0.2rem 0;
+    padding-right: 1rem;
+    position: relative;
+  }
+
+  .timeline-tasks li::before { content: '•'; position: absolute; right: 0; color: var(--accent); }
+
+  /* CITIZENSHIP */
+  .citizenship-steps { list-style: none; }
+
+  .citizen-step {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .citizen-step::before {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 45px;
+    bottom: -1.5rem;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .citizen-step:last-child::before { display: none; }
+
+  .citizen-num {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), #c85a1a);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .citizen-info { flex: 1; padding-top: 0.4rem; }
+  .citizen-title { font-weight: 700; margin-bottom: 0.3rem; }
+  .citizen-desc { color: var(--text-muted); font-size: 0.9rem; }
+  .citizen-time {
+    display: inline-block;
+    background: rgba(26,127,92,0.15);
+    color: var(--accent2);
+    border: 1px solid rgba(26,127,92,0.3);
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  /* COST TABLE */
+  .cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  .cost-table th {
+    background: var(--surface2);
+    padding: 0.8rem 1rem;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cost-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(48,54,61,0.4);
+    font-size: 0.9rem;
+  }
+
+  .cost-table tr:last-child td { border-bottom: none; }
+  .cost-table .price { color: var(--accent); font-weight: 600; }
+
+  /* LANGUAGE SECTION */
+  .phrase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .phrase-card:hover { border-color: var(--accent); }
+
+  .phrase-hebrew { font-size: 1.05rem; font-weight: 600; }
+  .phrase-portuguese { font-size: 1rem; color: var(--accent); font-weight: 700; }
+  .phrase-pronunciation { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-logo { font-family: 'Frank Ruhl Libre', serif; font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .footer-text { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* PILL TAGS */
+  .tag {
+    display: inline-block;
+    background: rgba(48,54,61,0.6);
+    color: var(--text-muted);
+    border-radius: 20px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    margin: 0.2rem;
+  }
+
+  .tag.green { background: rgba(26,127,92,0.15); color: var(--accent2); }
+  .tag.orange { background: rgba(227,107,45,0.15); color: var(--accent); }
+  .tag.blue { background: rgba(59,130,246,0.15); color: var(--accent3); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(227,107,45,0.08);
+    border: 1px solid rgba(227,107,45,0.25);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+
+  .highlight-box.green {
+    background: rgba(26,127,92,0.08);
+    border-color: rgba(26,127,92,0.25);
+  }
+
+  .highlight-box.red {
+    background: rgba(229,57,53,0.08);
+    border-color: rgba(229,57,53,0.25);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0.8rem 1.2rem; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; right: 0; left: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem; }
+    .nav-menu-btn { display: block; }
+    .neighborhood-panel.active { grid-template-columns: 1fr; }
+    section { padding: 3rem 1.2rem; }
+    .timeline-line { right: 14px; }
+    .timeline-item { padding-right: 2.5rem; }
+    .timeline-dot { right: 8px; }
+  }
+
+  /* READINESS GAUGE */
+  .gauge-container { text-align: center; margin: 2rem 0; }
+
+  .category-score {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cat-icon { font-size: 1.4rem; width: 36px; text-align: center; }
+  .cat-info { flex: 1; }
+  .cat-name { font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .cat-bar-track { background: var(--border); border-radius: 50px; height: 8px; overflow: hidden; }
+  .cat-bar-fill { height: 100%; border-radius: 50px; background: var(--accent); transition: width 0.8s ease; }
+  .cat-score { font-weight: 700; font-size: 0.9rem; color: var(--accent); min-width: 36px; text-align: left; }
+
+  /* BANKING SECTION */
+  .bank-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .bank-card .bank-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .bank-card .bank-name { font-weight: 700; margin-bottom: 0.3rem; }
+  .bank-card .bank-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* SCROLL TO TOP */
+  #scrollTop {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    width: 48px; height: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 100;
+  }
+
+  #scrollTop.show { opacity: 1; }
+  #scrollTop:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTION BG ALTERNATES */
+  .section-alt {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-alt section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+
+  .alert-box {
+    background: rgba(212,168,67,0.1);
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: flex; gap: 0.7rem; align-items: flex-start;
+    margin: 1rem 0; font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">🏛 ישראל → ליסבון</a>
+  <button class="nav-menu-btn" onclick="toggleMenu()">☰ תפריט</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#tool">כלי תכנון</a></li>
+    <li><a href="#checklist">צ'קליסט</a></li>
+    <li><a href="#calculator">עלויות</a></li>
+    <li><a href="#neighborhoods">שכונות</a></li>
+    <li><a href="#citizenship">אזרחות</a></li>
+    <li><a href="#timeline">ציר זמן</a></li>
+    <li><a href="#work">עבודה</a></li>
+    <li><a href="#social">חיי חברה</a></li>
+    <li><a href="#language">פורטוגזית</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="padding-top:80px;">
+  <div class="hero-flag">🇮🇱 → 🇵🇹</div>
+  <div class="hero-badge">המדריך המקיף ביותר לישראלים</div>
+  <h1>העברת חיים<br>לליסבון</h1>
+  <p class="hero-sub">מדריך מעשי ואינטראקטיבי לישראלים שמתכננים לעבור לליסבון - מאזרחות ועד דירה, מהכנסה עד חיי חברה.</p>
+  <div class="hero-cta-group">
+    <a href="#tool" class="btn-primary">🎯 בדוק מוכנות להגירה</a>
+    <a href="#checklist" class="btn-secondary">📋 צ'קליסט מלא</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">~5,000</div>
+      <div class="hero-stat-label">ישראלים בליסבון</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">€1,800</div>
+      <div class="hero-stat-label">עלות חיים ממוצעת/חודש</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12–24</div>
+      <div class="hero-stat-label">חודשי תהליך אזרחות</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">290</div>
+      <div class="hero-stat-label">טיסה ישירה (דקות)</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY LISBON -->
+<section id="why">
+  <div class="section-header">
+    <div class="section-tag">למה ליסבון?</div>
+    <h2 class="section-title">הסיבות שישראלים בוחרים בליסבון</h2>
+    <p class="section-desc">לא סתם בחירה - ליסבון מתאימה לישראלים בצורה ייחודית</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">🛂</div>
+      <div class="card-title">אזרחות פורטוגזית</div>
+      <div class="card-text">ישראלים ממוצא ספרדי-פורטוגזי זכאים לאזרחות פורטוגזית דרך חוק 2013 - פספורט EU מלא עם זכות מגורים ועבודה ב-27 מדינות.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💸</div>
+      <div class="card-title">מיסוי נוח - NHR</div>
+      <div class="card-text">משטר NHR (Non-Habitual Resident) - עד 10 שנות מיסוי מופחת על הכנסות מחו"ל. הכנסה רבה מישראל עשויה להיות פטורה ממס בפורטוגל.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">✈️</div>
+      <div class="card-title">קרובה לישראל</div>
+      <div class="card-text">טיסה ישירה של 4.5 שעות לתל אביב. פרש 2 שעות עם ישראל (לא 7-8 כמו ארה"ב). קל לחזור לביקורי משפחה.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">☀️</div>
+      <div class="card-title">אקלים מצוין</div>
+      <div class="card-text">300+ ימי שמש בשנה. ניתן לגלוש גם בינואר. לא קר כמו אירופה הצפונית. מזכיר את ישראל אבל בלי הלחות.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏠</div>
+      <div class="card-title">נדל"ן עוד בר-השגה</div>
+      <div class="card-text">דירת 2 חדרים מרכז ליסבון: €1,200-1,800/חודש שכירות. זול משמעותית מתל אביב, לונדון או אמסטרדם.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <div class="card-title">קהילה ישראלית</div>
+      <div class="card-text">קהילה ישראלית ויהודית מושרשת. רסטורנטים כשרים, בתי כנסת, אירועים. לא תרגיש לבד.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- READINESS TOOL -->
+<div class="section-alt" id="tool">
+<section>
+  <div class="section-header">
+    <div class="section-tag">כלי אינטראקטיבי</div>
+    <h2 class="section-title">בדוק את מוכנות ההגירה שלך</h2>
+    <p class="section-desc">ענה על 8 שאלות קצרות וקבל מפת דרכים אישית ודירוג מוכנות</p>
+  </div>
+
+  <div class="tool-container">
+    <div class="tool-header">
+      <h2>🎯 מחשבון מוכנות להגירה לליסבון</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;">8 שאלות - 3 דקות - תוצאה מותאמת אישית</p>
+    </div>
+    <div class="tool-body" id="quizBody">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quizProgress" style="width:12.5%"></div>
+      </div>
+      <div class="step-indicator" id="stepIndicator"></div>
+
+      <!-- Q1 -->
+      <div class="question-block active" id="q1">
+        <div class="q-title">1. מה סטטוס האזרחות הפורטוגזית שלך?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(1,'citizen','אזרח פורטוגלי')">🛂 כבר אזרח פורטוגלי</div>
+          <div class="option-btn" onclick="selectOption(1,'eligible','זכאי לאזרחות')">📋 זכאי - טרם הגשתי</div>
+          <div class="option-btn" onclick="selectOption(1,'processing','בתהליך')">⏳ בתהליך כרגע</div>
+          <div class="option-btn" onclick="selectOption(1,'none','טרם בדקתי')">❓ לא בדקתי עדיין</div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block" id="q2">
+        <div class="q-title">2. מה המצב התעסוקתי הצפוי בפורטוגל?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(2,'remote_il','עבודה מרחוק לחברה ישראלית')">💻 עבודה מרחוק - ישראל</div>
+          <div class="option-btn" onclick="selectOption(2,'freelance','פרילנס / עסק עצמאי')">🧑‍💻 פרילנס / עצמאי</div>
+          <div class="option-btn" onclick="selectOption(2,'local','מחפש עבודה מקומית')">🏢 עבודה מקומית</div>
+          <div class="option-btn" onclick="selectOption(2,'pension','הכנסה פסיבית / פנסיה')">💰 הכנסה פסיבית</div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block" id="q3">
+        <div class="q-title">3. מה ההכנסה החודשית הצפויה שלך (₪)?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(3,'low','עד 10,000 ₪')">עד 10,000 ₪</div>
+          <div class="option-btn" onclick="selectOption(3,'mid','10,000-20,000 ₪')">10,000-20,000 ₪</div>
+          <div class="option-btn" onclick="selectOption(3,'good','20,000-35,000 ₪')">20,000-35,000 ₪</div>
+          <div class="option-btn" onclick="selectOption(3,'high','מעל 35,000 ₪')">מעל 35,000 ₪</div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-block" id="q4">
+        <div class="q-title">4. כמה חסכונות נזילים יש לך?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(4,'low','פחות מ-100K ₪')">פחות מ-100K ₪</div>
+          <div class="option-btn" onclick="selectOption(4,'mid','100K-300K ₪')">100K-300K ₪</div>
+          <div class="option-btn" onclick="selectOption(4,'good','300K-600K ₪')">300K-600K ₪</div>
+          <div class="option-btn" onclick="selectOption(4,'high','מעל 600K ₪')">מעל 600K ₪</div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-block" id="q5">
+        <div class="q-title">5. מה רמת הפורטוגזית שלך?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(5,'none','אפס')">🔴 לא יודע כלום</div>
+          <div class="option-btn" onclick="selectOption(5,'basic','בסיסי')">🟡 בסיסי</div>
+          <div class="option-btn" onclick="selectOption(5,'intermediate','בינוני')">🟠 בינוני</div>
+          <div class="option-btn" onclick="selectOption(5,'good','טוב / שוטף')">🟢 טוב / שוטף</div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-block" id="q6">
+        <div class="q-title">6. מה המצב המשפחתי שלך?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(6,'single','רווק/ה')">👤 רווק/ה</div>
+          <div class="option-btn" onclick="selectOption(6,'couple','זוג')">👫 זוג</div>
+          <div class="option-btn" onclick="selectOption(6,'family','עם ילדים')">👨‍👩‍👧 עם ילדים</div>
+          <div class="option-btn" onclick="selectOption(6,'plan','רווק/ה, מתכנן/ת להקים משפחה')">💍 רווק/ה - רוצה משפחה</div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-block" id="q7">
+        <div class="q-title">7. מתי אתה מתכנן לעבור?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(7,'soon','תוך 3-6 חודשים')">🚀 תוך 3-6 חודשים</div>
+          <div class="option-btn" onclick="selectOption(7,'year','תוך שנה')">📅 תוך שנה</div>
+          <div class="option-btn" onclick="selectOption(7,'two_years','1-2 שנים')">⏰ 1-2 שנים</div>
+          <div class="option-btn" onclick="selectOption(7,'exploring','עדיין בוחן')">🔍 עדיין בוחן</div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-block" id="q8">
+        <div class="q-title">8. האם כבר עשית ייעוץ מס לגבי המהלך?</div>
+        <div class="options-grid">
+          <div class="option-btn" onclick="selectOption(8,'done','כן - בטיפול')">✅ כן - בטיפול</div>
+          <div class="option-btn" onclick="selectOption(8,'partial','חלקי - יש לי כיוון')">🟡 חלקית</div>
+          <div class="option-btn" onclick="selectOption(8,'none','לא עדיין')">❌ לא עדיין</div>
+        </div>
+      </div>
+
+      <div class="tool-nav">
+        <button class="btn-secondary" id="prevBtn" onclick="prevStep()" style="display:none;">→ חזור</button>
+        <span id="stepCounter" style="color:var(--text-muted);font-size:0.9rem;">שאלה 1 מתוך 8</span>
+        <button class="btn-primary" id="nextBtn" onclick="nextStep()" disabled>הבא ←</button>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="tool-body" id="results">
+      <div class="gauge-container">
+        <div class="result-score-ring" id="scoreRing">
+          <div class="result-score-inner">
+            <div class="score-num" id="scoreNum">--</div>
+            <div class="score-label">ניקוד מוכנות</div>
+          </div>
+        </div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:1.5rem;" id="scoreTitle">מחשב...</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem;" id="scoreDesc"></p>
+      </div>
+
+      <div id="categoryScores" style="margin:2rem 0;"></div>
+
+      <div id="roadmapCards"></div>
+
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="btn-primary" onclick="resetQuiz()">🔄 התחל מחדש</button>
+        <a href="#checklist" class="btn-secondary" style="margin-right:1rem;">📋 עבור לצ'קליסט</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="section-header">
+    <div class="section-tag">לפני היציאה</div>
+    <h2 class="section-title">צ'קליסט מקיף לפני העלייה למטוס</h2>
+    <p class="section-desc">סמן כל פריט כשהושלם - הנתונים נשמרים בדפדפן שלך</p>
+  </div>
+
+  <div id="checklistContainer">
+    <!-- Legal -->
+    <div class="checklist-section">
+      <div class="checklist-header" onclick="toggleChecklist(this)">
+        <span>🛂 משפטי ובירוקרטיה</span>
+        <span class="checklist-progress-text" id="prog-legal">0/6</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="checklist-body">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-legal" style="width:0%"></div></div>
+        <div class="check-item" onclick="toggleCheck(this,'legal',0)">
+          <div class="check-box"></div>
+          <div class="check-text">אזרחות פורטוגזית / ויזה מאושרת<div class="check-sub">ודא שהאזרחות מאושרת לפני המעבר - לא תוך כדי</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'legal',1)">
+          <div class="check-box"></div>
+          <div class="check-text">תוקף דרכון ישראלי לפחות 12 חודשים<div class="check-sub">גם אם יש פסיפורט פורטוגזי - חדש את הישראלי</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'legal',2)">
+          <div class="check-box"></div>
+          <div class="check-text">ביטוח בריאות בינלאומי<div class="check-sub">לפחות ל-12 חודשים הראשונים</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'legal',3)">
+          <div class="check-box"></div>
+          <div class="check-text">ייעוץ מס ישראלי ופורטוגזי<div class="check-sub">חשוב להבין השלכות מס לפני העברת תושבות</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'legal',4)">
+          <div class="check-box"></div>
+          <div class="check-text">מספר NIF פורטוגזי (מספר מס)<div class="check-sub">ניתן לקבל בשגרירות פורטוגל בישראל לפני העלייה</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'legal',5)">
+          <div class="check-box"></div>
+          <div class="check-text">הסדרת תושבות לצרכי ביטוח לאומי ישראלי<div class="check-sub">בטל תושבות ישראלית רק אחרי ייעוץ מקיף</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Financial -->
+    <div class="checklist-section">
+      <div class="checklist-header" onclick="toggleChecklist(this)">
+        <span>💰 הכנה פיננסית</span>
+        <span class="checklist-progress-text" id="prog-finance">0/7</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="checklist-body">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-finance" style="width:0%"></div></div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',0)">
+          <div class="check-box"></div>
+          <div class="check-text">פתיחת חשבון בנק פורטוגזי<div class="check-sub">Millennium BCP, Caixa Geral, Santander - מומלץ לפתוח לפני עלייה</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',1)">
+          <div class="check-box"></div>
+          <div class="check-text">הגדרת מסלול העברות כספים<div class="check-sub">Wise / Revolut - עמלות נמוכות בהרבה מבנקים</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',2)">
+          <div class="check-box"></div>
+          <div class="check-text">קרן חירום - 6 חודשי הוצאות נזילים<div class="check-sub">מינימום €10,000-12,000 נגישים</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',3)">
+          <div class="check-box"></div>
+          <div class="check-text">הבנת השלכות קרן פנסיה והשתלמות<div class="check-sub">משיכה מוקדמת מהשתלמות - ייתכן שמשתלם לחכות</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',4)">
+          <div class="check-box"></div>
+          <div class="check-text">תכנון מס NHR - הגשה ב-31 מרץ<div class="check-sub">חייב להגיש בקשת NHR בשנת ההגירה</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',5)">
+          <div class="check-box"></div>
+          <div class="check-text">ייעוץ לגבי תיק ההשקעות מול התושבות החדשה<div class="check-sub">מכירת ניירות - ייתכן שעדיף לפני שינוי תושבות</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'finance',6)">
+          <div class="check-box"></div>
+          <div class="check-text">הגדרת מבנה עסקי לפרילנסינג (אם רלוונטי)<div class="check-sub">חברה ישראלית? מייצג? עסק עצמאי בפורטוגל?</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logistics -->
+    <div class="checklist-section">
+      <div class="checklist-header" onclick="toggleChecklist(this)">
+        <span>📦 לוגיסטיקה ומעבר</span>
+        <span class="checklist-progress-text" id="prog-logistics">0/8</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="checklist-body">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-logistics" style="width:0%"></div></div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',0)">
+          <div class="check-box"></div>
+          <div class="check-text">סגירת חוזה שכירות בישראל<div class="check-sub">הודעה מוקדמת לפי החוזה - בדרך כלל 60-90 יום</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',1)">
+          <div class="check-box"></div>
+          <div class="check-text">מכירה / אחסון של רהיטים ממדינה לא הכרחיים<div class="check-sub">ליסבון - דירות רבות מגיעות מרוהטות</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',2)">
+          <div class="check-box"></div>
+          <div class="check-text">גיבוי דיגיטלי מלא של מסמכים<div class="check-sub">Google Drive / iCloud - כל מסמך חשוב בסריקה</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',3)">
+          <div class="check-box"></div>
+          <div class="check-text">תיקייה רפואית ומרשמים לתרופות<div class="check-sub">בקש מרשמים לפחות ל-6 חודשים קדימה</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',4)">
+          <div class="check-box"></div>
+          <div class="check-text">ביטול / העברת חשבונות בישראל<div class="check-sub">חשמל, גז, אינטרנט, ביטוח רכב</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',5)">
+          <div class="check-box"></div>
+          <div class="check-text">מציאת דירה זמנית בליסבון (Airbnb / חודשי)<div class="check-sub">המלצה: חודש-חודשיים ראשונים ב-Airbnb לפני חוזה ארוך</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',6)">
+          <div class="check-box"></div>
+          <div class="check-text">כרטיס SIM פורטוגלי מסדר יום 1<div class="check-sub">NOS, MEO, Vodafone - תוכניות גם בנמל התעופה</div></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'logistics',7)">
+          <div class="check-box"></div>
+          <div class="check-text">הגדרת כתובת בליסבון לצרכי בנק ורישום<div class="check-sub">ייתכן שתצטרך כתובת לפני שמוצאים דירה - בדוק אפשרויות</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COST CALCULATOR -->
+<div class="section-alt" id="calculator">
+<section>
+  <div class="section-header">
+    <div class="section-tag">מחשבון אינטראקטיבי</div>
+    <h2 class="section-title">כמה עולה לחיות בליסבון?</h2>
+    <p class="section-desc">הזז את המחווני כדי לחשב עלויות מחיה אמיתיות לסגנון החיים שלך</p>
+  </div>
+
+  <div class="calc-wrap">
+    <div class="calc-inputs">
+      <div class="grid-2">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label"><span>🏠 שכירות</span><span class="slider-value" id="v-rent">€1,500</span></div>
+            <input type="range" class="slider" min="600" max="2800" step="100" value="1500" oninput="updateCalc('rent',this.value)">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">חדר שותפים €600 | 2 חדרים מרכז €2,200</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span>🛒 מזון וסופר</span><span class="slider-value" id="v-food">€400</span></div>
+            <input type="range" class="slider" min="200" max="800" step="50" value="400" oninput="updateCalc('food',this.value)">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span>🍽 מסעדות ובילויים</span><span class="slider-value" id="v-dining">€300</span></div>
+            <input type="range" class="slider" min="100" max="700" step="50" value="300" oninput="updateCalc('dining',this.value)">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span>🚇 תחבורה</span><span class="slider-value" id="v-transport">€80</span></div>
+            <input type="range" class="slider" min="40" max="250" step="10" value="80" oninput="updateCalc('transport',this.value)">
+          </div>
+        </div>
+        <div>
+          <div class="slider-group">
+            <div class="slider-label"><span>💪 ספורט וכושר</span><span class="slider-value" id="v-gym">€50</span></div>
+            <input type="range" class="slider" min="20" max="150" step="10" value="50" oninput="updateCalc('gym',this.value)">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">חדר כושר בסיסי €25 | High-end €80-120</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span>💻 Coworking</span><span class="slider-value" id="v-cowork">€150</span></div>
+            <input type="range" class="slider" min="0" max="400" step="50" value="150" oninput="updateCalc('cowork',this.value)">
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span>✈️ נסיעות לישראל</span><span class="slider-value" id="v-travel">€100</span></div>
+            <input type="range" class="slider" min="0" max="300" step="25" value="100" oninput="updateCalc('travel',this.value)">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">טיסה ישירה TAP/EL AL €300-600 (מחולק לחודש)</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label"><span>📱 שונות (מנויים, טלפון)</span><span class="slider-value" id="v-misc">€100</span></div>
+            <input type="range" class="slider" min="50" max="250" step="25" value="100" oninput="updateCalc('misc',this.value)">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="calc-results">
+      <h3 style="font-weight:700;margin-bottom:1.5rem;">📊 סיכום עלויות חודשי</h3>
+      <div class="cost-line"><span class="cost-line-label">🏠 שכירות</span><span class="cost-line-val" id="r-rent">€1,500</span></div>
+      <div class="cost-line"><span class="cost-line-label">🛒 מזון</span><span class="cost-line-val" id="r-food">€400</span></div>
+      <div class="cost-line"><span class="cost-line-label">🍽 בילויים ומסעדות</span><span class="cost-line-val" id="r-dining">€300</span></div>
+      <div class="cost-line"><span class="cost-line-label">🚇 תחבורה</span><span class="cost-line-val" id="r-transport">€80</span></div>
+      <div class="cost-line"><span class="cost-line-label">💪 ספורט</span><span class="cost-line-val" id="r-gym">€50</span></div>
+      <div class="cost-line"><span class="cost-line-label">💻 Coworking</span><span class="cost-line-val" id="r-cowork">€150</span></div>
+      <div class="cost-line"><span class="cost-line-label">✈️ נסיעות</span><span class="cost-line-val" id="r-travel">€100</span></div>
+      <div class="cost-line"><span class="cost-line-label">📱 שונות</span><span class="cost-line-val" id="r-misc">€100</span></div>
+      <div class="cost-total">
+        <span>סה"כ לחודש</span>
+        <span id="totalCost">€2,680</span>
+      </div>
+      <div style="margin-top:1rem;padding:1rem;background:rgba(227,107,45,0.08);border-radius:10px;font-size:0.9rem;color:var(--text-muted);">
+        💡 לפי שער €1 ≈ ₪4.0: <strong id="totalShekel" style="color:var(--text);">₪10,720</strong> לחודש
+      </div>
+    </div>
+  </div>
+
+  <!-- Cost comparison table -->
+  <div style="margin-top:2rem;">
+    <h3 style="font-weight:700;margin-bottom:1rem;">📋 טבלת עלויות נפוצות בליסבון</h3>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>פריט</th>
+            <th>זול</th>
+            <th>ממוצע</th>
+            <th>יקר</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>שכ"ד - חדר בשותפות</td><td class="price">€600</td><td class="price">€800</td><td class="price">€1,000</td></tr>
+          <tr><td>שכ"ד - 1 חדר שינה</td><td class="price">€1,000</td><td class="price">€1,400</td><td class="price">€1,900</td></tr>
+          <tr><td>שכ"ד - 2 חדרי שינה (מרכז)</td><td class="price">€1,400</td><td class="price">€1,800</td><td class="price">€2,500</td></tr>
+          <tr><td>ארוחת צהריים מסעדה</td><td class="price">€8</td><td class="price">€12</td><td class="price">€20</td></tr>
+          <tr><td>קפה</td><td class="price">€0.80</td><td class="price">€1.20</td><td class="price">€2.50</td></tr>
+          <tr><td>חדר כושר/חודש</td><td class="price">€25</td><td class="price">€50</td><td class="price">€110</td></tr>
+          <tr><td>Coworking/חודש</td><td class="price">€100</td><td class="price">€180</td><td class="price">€350</td></tr>
+          <tr><td>תחבורה (חודשי)</td><td class="price">€40</td><td class="price">€70</td><td class="price">€120</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- NEIGHBORHOODS -->
+<section id="neighborhoods">
+  <div class="section-header">
+    <div class="section-tag">מדריך שכונות</div>
+    <h2 class="section-title">איפה לגור בליסבון?</h2>
+    <p class="section-desc">בחר שכונה כדי לראות פרטים מלאים</p>
+  </div>
+
+  <div class="neighborhood-tabs" id="neighTabs">
+    <button class="tab-btn active" onclick="showNeigh('alcantara')">Alcântara</button>
+    <button class="tab-btn" onclick="showNeigh('santos')">Santos</button>
+    <button class="tab-btn" onclick="showNeigh('principe')">Príncipe Real</button>
+    <button class="tab-btn" onclick="showNeigh('parque')">Parque das Nações</button>
+    <button class="tab-btn" onclick="showNeigh('campo')">Campo de Ourique</button>
+    <button class="tab-btn" onclick="showNeigh('bairro')">Bairro Alto</button>
+  </div>
+
+  <div id="alcantara" class="neighborhood-panel active">
+    <div class="neigh-info">
+      <h3>Alcântara</h3>
+      <div class="vibe">🎨 היפסטרי, יצירתי, ליד הנהר</div>
+      <div class="neigh-detail"><strong>ויב:</strong> אזור שעבר ג'נטריפיקציה - מגרעים ישנים הפכו למסעדות, ברים ומשרדי היי-טק. תוסס בלילה.</div>
+      <div class="neigh-detail"><strong>עלות שכ"ד:</strong> €1,200-1,700 לדירת 1-2 חדרים</div>
+      <div class="neigh-detail"><strong>בטיחות:</strong> טוב - שכונה בתהליך שיפור מהיר</div>
+      <div class="neigh-detail"><strong>תחבורה:</strong> טרם מגיע הרכבת - נסיעה קצרה לאוטובוס</div>
+      <div class="neigh-detail"><strong>לעבודה מרחוק:</strong> coworking spaces רבים, קפות עם WiFi</div>
+      <div class="neigh-detail"><strong>לרווקים:</strong> ⭐⭐⭐⭐ - חיי לילה, ברים, גלריות</div>
+      <div style="margin-top:1rem;">
+        <span class="tag orange">ליד הנהר</span>
+        <span class="tag green">Coworking</span>
+        <span class="tag blue">פאב חברותי</span>
+      </div>
+    </div>
+    <div class="neigh-stats">
+      <h4 style="margin-bottom:1.5rem;font-weight:700;">דירוגים</h4>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>עלות חיים</span><span>3/5 (בינוני)</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:60%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>חיי לילה</span><span>4/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-gold" style="width:80%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>בטיחות</span><span>4/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-green" style="width:80%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>תחבורה</span><span>3/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-blue" style="width:60%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>מתאים לרווקים</span><span>4.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:90%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="santos" class="neighborhood-panel">
+    <div class="neigh-info">
+      <h3>Santos</h3>
+      <div class="vibe">🍸 בוהמייני, טרנדי, מסעדות שף</div>
+      <div class="neigh-detail"><strong>ויב:</strong> "רובע הספות" - מלא גלריות, חנויות עיצוב, ברים מוסיקה חיה. רחוב Rua Dom Luís I הוא ה-Rothschild של ליסבון.</div>
+      <div class="neigh-detail"><strong>עלות שכ"ד:</strong> €1,400-2,000 לדירת 1-2 חדרים</div>
+      <div class="neigh-detail"><strong>בטיחות:</strong> טוב מאוד</div>
+      <div class="neigh-detail"><strong>תחבורה:</strong> מעולה - אוטובוס, טרם ורגלית</div>
+      <div class="neigh-detail"><strong>לרווקים:</strong> ⭐⭐⭐⭐⭐ - הכי תוסס לדייטינג וחיי חברה</div>
+      <div style="margin-top:1rem;">
+        <span class="tag orange">טרנדי</span>
+        <span class="tag green">מסעדות שף</span>
+        <span class="tag blue">גלריות</span>
+      </div>
+    </div>
+    <div class="neigh-stats">
+      <h4 style="margin-bottom:1.5rem;font-weight:700;">דירוגים</h4>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>עלות חיים</span><span>4/5 (יקר)</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:80%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>חיי לילה</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-gold" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>בטיחות</span><span>4.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-green" style="width:90%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>תחבורה</span><span>4.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-blue" style="width:90%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>מתאים לרווקים</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:100%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="principe" class="neighborhood-panel">
+    <div class="neigh-info">
+      <h3>Príncipe Real</h3>
+      <div class="vibe">🌿 יוקרתי, שקט, בוטיק</div>
+      <div class="neigh-detail"><strong>ויב:</strong> שכונה הכי יוקרתית בליסבון. חנויות בוטיק, גינות ציבוריות, קפות מיוחדות. קהל בוגר ואינטלקטואלי.</div>
+      <div class="neigh-detail"><strong>עלות שכ"ד:</strong> €1,800-2,800 לדירת 1-2 חדרים</div>
+      <div class="neigh-detail"><strong>בטיחות:</strong> מצוין</div>
+      <div class="neigh-detail"><strong>תחבורה:</strong> טוב - מרכזי</div>
+      <div class="neigh-detail"><strong>לרווקים:</strong> ⭐⭐⭐⭐ - יותר קלאסי, פחות מועדונים</div>
+      <div style="margin-top:1rem;">
+        <span class="tag orange">יוקרתי</span>
+        <span class="tag green">שקט</span>
+        <span class="tag">בוגר</span>
+      </div>
+    </div>
+    <div class="neigh-stats">
+      <h4 style="margin-bottom:1.5rem;font-weight:700;">דירוגים</h4>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>עלות חיים</span><span>5/5 (יקר מאוד)</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>חיי לילה</span><span>3/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-gold" style="width:60%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>בטיחות</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-green" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>תחבורה</span><span>4/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-blue" style="width:80%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>מתאים לרווקים</span><span>3.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:70%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="parque" class="neighborhood-panel">
+    <div class="neigh-info">
+      <h3>Parque das Nações</h3>
+      <div class="vibe">🏙 מודרני, ניקי, משפחתי</div>
+      <div class="neigh-detail"><strong>ויב:</strong> שכונה חדשה שנבנתה לקסבו 98. בניינים מודרניים, מרכז קניות, פארק ליד הים. לפנסיה - יותר שקט.</div>
+      <div class="neigh-detail"><strong>עלות שכ"ד:</strong> €1,300-1,800 לדירת 1-2 חדרים</div>
+      <div class="neigh-detail"><strong>בטיחות:</strong> מצוין</div>
+      <div class="neigh-detail"><strong>תחבורה:</strong> מצוין - תחנת רכבת מרכזית</div>
+      <div class="neigh-detail"><strong>לרווקים:</strong> ⭐⭐⭐ - שקט יותר, פחות סצנה</div>
+      <div style="margin-top:1rem;">
+        <span class="tag blue">מודרני</span>
+        <span class="tag green">בטוח</span>
+        <span class="tag">ליד הים</span>
+      </div>
+    </div>
+    <div class="neigh-stats">
+      <h4 style="margin-bottom:1.5rem;font-weight:700;">דירוגים</h4>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>עלות חיים</span><span>3/5 (בינוני)</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:60%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>חיי לילה</span><span>2/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-gold" style="width:40%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>בטיחות</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-green" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>תחבורה</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-blue" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>מתאים לרווקים</span><span>2.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:50%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="campo" class="neighborhood-panel">
+    <div class="neigh-info">
+      <h3>Campo de Ourique</h3>
+      <div class="vibe">🥐 שכנותי, שקט, בורגני</div>
+      <div class="neigh-detail"><strong>ויב:</strong> "ה-Rehavia" של ליסבון. שוק מקומי, קפות נוחות, שכנים שמכירים אחד את השני. מאוד נעים לחיי יום-יום.</div>
+      <div class="neigh-detail"><strong>עלות שכ"ד:</strong> €1,100-1,600 לדירת 1-2 חדרים</div>
+      <div class="neigh-detail"><strong>בטיחות:</strong> מצוין</div>
+      <div class="neigh-detail"><strong>תחבורה:</strong> טרם + אוטובוסים</div>
+      <div class="neigh-detail"><strong>לרווקים:</strong> ⭐⭐⭐ - נעים, פחות חיי לילה</div>
+      <div style="margin-top:1rem;">
+        <span class="tag green">שכנותי</span>
+        <span class="tag orange">שוק</span>
+        <span class="tag">מחיר טוב</span>
+      </div>
+    </div>
+    <div class="neigh-stats">
+      <h4 style="margin-bottom:1.5rem;font-weight:700;">דירוגים</h4>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>עלות חיים</span><span>2/5 (זול יחסית)</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:40%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>חיי לילה</span><span>2.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-gold" style="width:50%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>בטיחות</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-green" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>תחבורה</span><span>3.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-blue" style="width:70%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>מתאים לרווקים</span><span>3/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:60%"></div></div></div>
+    </div>
+  </div>
+
+  <div id="bairro" class="neighborhood-panel">
+    <div class="neigh-info">
+      <h3>Bairro Alto</h3>
+      <div class="vibe">🎶 חיי לילה, Fado, צעיר</div>
+      <div class="neigh-detail"><strong>ויב:</strong> הלב הפועם של ליסבון בלילה. ברים בכל פינה, מוסיקת Fado חי, קהל בינלאומי. ביום - שקט יחסית.</div>
+      <div class="neigh-detail"><strong>עלות שכ"ד:</strong> €1,300-1,900 לדירת 1-2 חדרים</div>
+      <div class="neigh-detail"><strong>בטיחות:</strong> בינוני - הרבה תיירים בלילה, שמור על חפצים</div>
+      <div class="neigh-detail"><strong>תחבורה:</strong> טוב - מרכזי, עלייה ברגל מהרבה מקומות</div>
+      <div class="neigh-detail"><strong>לרווקים:</strong> ⭐⭐⭐⭐⭐ - הכי טוב לחיי לילה וחיבורים</div>
+      <div style="margin-top:1rem;">
+        <span class="tag orange">חיי לילה</span>
+        <span class="tag blue">בינלאומי</span>
+        <span class="tag">Fado</span>
+      </div>
+    </div>
+    <div class="neigh-stats">
+      <h4 style="margin-bottom:1.5rem;font-weight:700;">דירוגים</h4>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>עלות חיים</span><span>3.5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:70%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>חיי לילה</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-gold" style="width:100%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>בטיחות</span><span>3/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-green" style="width:60%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>תחבורה</span><span>4/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-blue" style="width:80%"></div></div></div>
+      <div class="stat-bar-group"><div class="stat-bar-label"><span>מתאים לרווקים</span><span>5/5</span></div><div class="stat-bar-track"><div class="stat-bar-fill fill-orange" style="width:100%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CITIZENSHIP -->
+<div class="section-alt" id="citizenship">
+<section>
+  <div class="section-header">
+    <div class="section-tag">מדריך משפטי</div>
+    <h2 class="section-title">תהליך אזרחות פורטוגזית לישראלים</h2>
+    <p class="section-desc">דרך חוק 2013 לצאצאי ספרדים ופורטוגזים</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="highlight-box">
+      <strong>✅ מי זכאי?</strong><br>
+      צאצאי יהודים ספרדים שגורשו מספרד (1492) ופורטוגל (1497). אין צורך בהוכחת מגורים. מספיק להוכיח קשר תרבותי/לשוני לקהילה הספרדית.
+    </div>
+    <div class="highlight-box red">
+      <strong>⚠️ שים לב</strong><br>
+      החוק עבר שינויים ב-2022. כיום נדרש גם אישור מקהילה יהודית מוכרת בפורטוגל. מומלץ עורך דין מנוסה - שגיאות עלולות לעכב ב-12+ חודשים.
+    </div>
+  </div>
+
+  <ul class="citizenship-steps">
+    <li class="citizen-step">
+      <div class="citizen-num">1</div>
+      <div class="citizen-info">
+        <div class="citizen-title">איסוף מסמכי מוצא</div>
+        <div class="citizen-desc">תעודת לידה, נישואין של ההורים והסבים. אם יש שם ספרדי-יהודי היסטורי - קל יותר. ניתן לבדוק ב-Ancestry ובארכיוני קהילות.</div>
+        <span class="citizen-time">⏱ 1-3 חודשים</span>
+      </div>
+    </li>
+    <li class="citizen-step">
+      <div class="citizen-num">2</div>
+      <div class="citizen-info">
+        <div class="citizen-title">אפוסטיל ותרגום נוטריוני</div>
+        <div class="citizen-desc">כל מסמך ישראלי צריך אפוסטיל ממשרד המשפטים הישראלי + תרגום מוסמך לפורטוגזית. עלות: ₪200-400 למסמך.</div>
+        <span class="citizen-time">⏱ 2-4 שבועות</span>
+      </div>
+    </li>
+    <li class="citizen-step">
+      <div class="citizen-num">3</div>
+      <div class="citizen-info">
+        <div class="citizen-title">אישור מקהילה יהודית מוכרת</div>
+        <div class="citizen-desc">פנייה לקהילה היהודית בפורטוגל (CJLP) או בספרד (FCJE). בדרך כלל נדרש ראיון, הוכחת קשר לתרבות ספרדית, לעיתים בחינה בלאדינו.</div>
+        <span class="citizen-time">⏱ 3-6 חודשים</span>
+      </div>
+    </li>
+    <li class="citizen-step">
+      <div class="citizen-num">4</div>
+      <div class="citizen-info">
+        <div class="citizen-title">הגשת בקשת אזרחות</div>
+        <div class="citizen-desc">הגשה לנציגות פורטוגל בישראל (שגרירות / קונסוליה) או דיגיטלית דרך האתר הרשמי. עלות: כ-€250. כולל תמונות, כל המסמכים ומילוי טפסים.</div>
+        <span class="citizen-time">⏱ 1-2 שבועות הגשה</span>
+      </div>
+    </li>
+    <li class="citizen-step">
+      <div class="citizen-num">5</div>
+      <div class="citizen-info">
+        <div class="citizen-title">המתנה לאישור</div>
+        <div class="citizen-desc">הבקשה מועברת לגוף המרכזי בליסבון. בתקופות עמוסות - עד 18 חודשי המתנה. מומלץ לעקוב ולהזכיר בפה.</div>
+        <span class="citizen-time">⏱ 6-18 חודשים</span>
+      </div>
+    </li>
+    <li class="citizen-step">
+      <div class="citizen-num">6</div>
+      <div class="citizen-info">
+        <div class="citizen-title">קבלת דרכון פורטוגלי</div>
+        <div class="citizen-desc">לאחר אישור - תאם תור בשגרירות לקבלת הדרכון. תוקף 10 שנים. עלות: €65. זכות מלאה לגור, לעבוד ולנסוע ב-27 מדינות EU.</div>
+        <span class="citizen-time">⏱ 2-4 שבועות</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="alert-box">
+    <span>💡</span>
+    <span><strong>טיפ:</strong> עלות עורך דין מנוסה: €1,500-3,000. שווה כל שקל - הם מכירים את הפקידים, יודעים מה חסר ויכולים לקצר את התהליך ב-6-12 חודשים. עורכי דין מומלצים: יעל שילה, גלי פורטוגלי.</span>
+  </div>
+</section>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header">
+    <div class="section-tag">תכנון שנתי</div>
+    <h2 class="section-title">ציר זמן להגירה - שלב אחרי שלב</h2>
+    <p class="section-desc">מה לעשות בכל שלב מהחלטה ועד ישיבה בקפה בליסבון</p>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="timeline-line"></div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-time">12 חודשים לפני</div>
+        <div class="timeline-title">📋 החלטה ותכנון ראשוני</div>
+        <ul class="timeline-tasks">
+          <li>בדיקת זכאות לאזרחות פורטוגזית</li>
+          <li>ייעוץ מס ראשוני (ישראל + פורטוגל)</li>
+          <li>ביקור מטרה ראשון בליסבון</li>
+          <li>הגדרת גבולות תקציב והכנסה</li>
+          <li>עדכון / שיפור תיק השקעות לפני שינוי תושבות</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-time">9 חודשים לפני</div>
+        <div class="timeline-title">🛂 התחלת תהליך אזרחות</div>
+        <ul class="timeline-tasks">
+          <li>איסוף מסמכי מוצא ואפוסטיל</li>
+          <li>פנייה לעורך דין פורטוגזי</li>
+          <li>פתיחת חשבון Wise/Revolut</li>
+          <li>התחלת לימוד פורטוגזית (Duolingo + שיעורים)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-time">6 חודשים לפני</div>
+        <div class="timeline-title">💰 הכנה פיננסית ואדמינסטרטיבית</div>
+        <ul class="timeline-tasks">
+          <li>קבלת NIF פורטוגזי</li>
+          <li>פתיחת חשבון בנק פורטוגזי (Millennium/Caixa)</li>
+          <li>הגדרת מבנה עסקי לפרילנסינג אם רלוונטי</li>
+          <li>חידוש דרכון ישראלי אם פג תוקף</li>
+          <li>ביטוח בריאות בינלאומי</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-time">3 חודשים לפני</div>
+        <div class="timeline-title">📦 לוגיסטיקה ומעבר</div>
+        <ul class="timeline-tasks">
+          <li>הודעה על ביטול שכירות בישראל</li>
+          <li>מכירה / אחסון ציוד מיותר</li>
+          <li>Airbnb חודשי בליסבון לחודשיים ראשונים</li>
+          <li>גיבוי דיגיטלי של כל מסמך</li>
+          <li>קביעת כיוון מקצועי - remote job / פרילנס</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot past"></div>
+      <div class="timeline-content" style="border-color:rgba(227,107,45,0.4);">
+        <div class="timeline-time">שבוע הגעה</div>
+        <div class="timeline-title">🛬 הגעה לליסבון ✈️</div>
+        <ul class="timeline-tasks">
+          <li>SIM פורטוגלי מהנמל</li>
+          <li>רישום בפנקס האוכלוסין (Junta de Freguesia)</li>
+          <li>בדיקת שכונות לפני חתימת חוזה ארוך</li>
+          <li>היכרות ראשונה עם הקהילה הישראלית</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot past"></div>
+      <div class="timeline-content">
+        <div class="timeline-time">3 חודשים ראשונים</div>
+        <div class="timeline-title">🏠 שגרה ואינטגרציה</div>
+        <ul class="timeline-tasks">
+          <li>מציאת דירה ארוכת טווח</li>
+          <li>הגשת בקשת NHR למינהל המס</li>
+          <li>הצטרפות לחדר כושר + coworking</li>
+          <li>קהילות expat - Meetup, Facebook groups</li>
+          <li>פתיחת עסק / רישום כעצמאי אם נדרש</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WORK & TAX -->
+<div class="section-alt" id="work">
+<section>
+  <div class="section-header">
+    <div class="section-tag">עבודה ומיסים</div>
+    <h2 class="section-title">לעבוד מרחוק מפורטוגל - הכל על מיסים</h2>
+    <p class="section-desc">פרטים מעשיים לישראלים שממשיכים לעבוד מול ישראל</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="card">
+      <div class="card-icon">🏛</div>
+      <div class="card-title">NHR - Non-Habitual Resident</div>
+      <div class="card-text">
+        <p style="margin-bottom:0.8rem;">המשטר המיסוי הכי אטרקטיבי לעוברים לפורטוגל. מעניק עד 10 שנים של הטבות מס:</p>
+        <ul style="list-style:none;padding-right:0;">
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--text-muted);">📌 מס 20% על הכנסה ממקורות פורטוגזיים (מול 48% רגיל)</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--text-muted);">📌 הכנסה מחו"ל עשויה להיות פטורה ממס בפורטוגל</li>
+          <li style="padding:0.3rem 0;font-size:0.9rem;color:var(--text-muted);">📌 חייבים להגיש בשנה הראשונה - לא ניתן להגיש בדיעבד</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <div class="card-title">אמנת מס ישראל-פורטוגל</div>
+      <div class="card-text">
+        <p style="margin-bottom:0.8rem;">יש אמנה למניעת כפל מס בין ישראל לפורטוגל. בפועל:</p>
+        <ul style="list-style:none;padding-right:0;">
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--text-muted);">📌 עובד remote לחברה ישראלית - לרוב ימוסה בישראל</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;color:var(--text-muted);">📌 פרילנסר שמשרת לקוחות ישראלים - עשוי להיות פטור בפורטוגל</li>
+          <li style="padding:0.3rem 0;font-size:0.9rem;color:var(--text-muted);">📌 תמיד צריך ייעוץ פרטני - כל מקרה שונה</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <div class="card-title">עובד Remote לחברה ישראלית</div>
+      <div class="card-text">המצב הכי פשוט. ממשיך לקבל משכורת ישראלית, ממוסה בישראל. בפורטוגל - צריך להגדיר תושבות ולהגיש NHR. בדוק עם רואה חשבון בשתי המדינות.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧑‍💻</div>
+      <div class="card-title">פרילנסר / עצמאי</div>
+      <div class="card-text">אפשרות 1: חברה ישראלית + שכר דירקטורים. אפשרות 2: רישום כ-Sole Trader בפורטוגל. אפשרות 3: חברה זרה. יועץ מס חיוני לבחירה הנכונה.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <div class="card-title">Coworking מומלצים</div>
+      <div class="card-text">Factory Lisbon (Alcântara), Second Home (Cais do Sodré), Heden (Santos), LACS (Mouraria). מחירים: €80-350/חודש. רבים מארחים אירועי networking שבועיים.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SOCIAL & DATING -->
+<section id="social">
+  <div class="section-header">
+    <div class="section-tag">חיי חברה ודייטינג</div>
+    <h2 class="section-title">לבנות חיים חברתיים בליסבון</h2>
+    <p class="section-desc">רשימת כלים מעשית לרווקים ישראלים</p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3 style="font-weight:700;margin-bottom:1.2rem;">👥 איפה מוצאים חברים</h3>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🌐 Meetup.com</div>
+        <div class="card-text">קבוצות פעילות: "Lisbon International Professionals", "Tel Aviv to Lisbon Expats", "Tech Lisbon". הרוב דוברי אנגלית. קבועות - כמה פעמים בשבוע.</div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">📱 Internations.org</div>
+        <div class="card-text">הפלטפורמה הגדולה ביותר לאקספטים. מעל 5,000 חברים בליסבון. אירועים חודשיים בברים מובחרים. מנוי €12/חודש - שווה לחודשיים הראשונים.</div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🇮🇱 קהילה ישראלית</div>
+        <div class="card-text">קבוצת Facebook "ישראלים בליסבון" (+3,000 חברים). אירועי שישי בעברית. בתי כנסת: Shaaré Tikvah, Beit Israel. מרכז יהודי פעיל.</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-weight:700;margin-bottom:1.2rem;">💕 דייטינג בליסבון</h3>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">📱 אפליקציות מובילות</div>
+        <div class="card-text">Hinge (#1 ליסבון), Bumble (פעיל מאוד), Tinder, OkCupid. ב-Hinge תציג שאתה ישראלי - הרבה פורטוגזיות מתעניינות בתרבות ישראלית.</div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">📍 מקומות פגישה טבעיים</div>
+        <div class="card-text">LX Factory (שוק שבת), TimeOut Market, Coworking Events, Yoga Studios (Urban Zen, YogaTribes), ברים Santos וAlcântara, גלריות אמנות.</div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🌍 תרבות הדייטינג הפורטוגזית</div>
+        <div class="card-text">פורטוגזים נחמדים ואדיבים אבל ישירות פחותה מהישראלי. לוקח יותר זמן. אנגלית טובה בגיל 25-35. נשים פורטוגזיות לרוב ישנות עם פנייה מכבדת ולא אגרסיבית.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BANKING -->
+<div class="section-alt" id="banking">
+<section>
+  <div class="section-header">
+    <div class="section-tag">כסף ובנקאות</div>
+    <h2 class="section-title">בנקים והעברת כספים</h2>
+  </div>
+  <div class="grid-3">
+    <div class="bank-card card">
+      <div class="bank-icon">🏦</div>
+      <div class="bank-name">Millennium BCP</div>
+      <div class="bank-desc">הכי פופולרי בקרב expats. פתיחה מרחוק אפשרית עם NIF. אפליקציה טובה באנגלית. עמלות בינוניות.</div>
+      <span class="tag orange" style="margin-top:0.5rem;">מומלץ</span>
+    </div>
+    <div class="bank-card card">
+      <div class="bank-icon">🏦</div>
+      <div class="bank-name">Caixa Geral</div>
+      <div class="bank-desc">בנק ממשלתי - הכי נפוץ. שירות פחות מהיר אבל אמין. טוב לחוזי שכירות ורשמי.</div>
+    </div>
+    <div class="bank-card card">
+      <div class="bank-icon">💸</div>
+      <div class="bank-name">Wise (TransferWise)</div>
+      <div class="bank-desc">לא בנק אבל חיוני. העברת ₪ → € בשער אמיתי + עמלה 0.5%. חוסך אלפי שקלים בשנה.</div>
+      <span class="tag green" style="margin-top:0.5rem;">חובה</span>
+    </div>
+    <div class="bank-card card">
+      <div class="bank-icon">🌐</div>
+      <div class="bank-name">Revolut</div>
+      <div class="bank-desc">אפליקציית פינטק. מולטי-מטבע, אין עמלות להחלפה בגבול. מצוין לנסיעות וקניות אונליין.</div>
+    </div>
+    <div class="bank-card card">
+      <div class="bank-icon">🏦</div>
+      <div class="bank-name">Santander Portugal</div>
+      <div class="bank-desc">בנק ספרדי-פורטוגזי. שירות טוב לעסקאות בינלאומיות. מתאים לפרילנסרים.</div>
+    </div>
+    <div class="bank-card card">
+      <div class="bank-icon">📲</div>
+      <div class="bank-name">ActivoBank</div>
+      <div class="bank-desc">בנק דיגיטלי. ללא עמלות חודשיות. פתיחה 100% אונליין. לא מושלם לשירות אישי.</div>
+    </div>
+  </div>
+  <div class="highlight-box" style="margin-top:1.5rem;">
+    <strong>💡 אסטרטגיה מומלצת:</strong> חשבון Wise + Revolut להעברות ויום-יום. חשבון Millennium לקביעות - שכירות, חשבונות, חוזים. שמור חשבון ישראלי פעיל לשנה הראשונה לפחות.
+  </div>
+</section>
+</div>
+
+<!-- LANGUAGE -->
+<section id="language">
+  <div class="section-header">
+    <div class="section-tag">שפה</div>
+    <h2 class="section-title">פורטוגזית בסיסית לישראלים</h2>
+    <p class="section-desc">לחץ על ביטוי כדי לשמוע את ההגייה המוסברת</p>
+  </div>
+
+  <div class="grid-3" id="phraseGrid">
+    <!-- Phrases filled by JS -->
+  </div>
+
+  <div class="highlight-box green" style="margin-top:2rem;">
+    <strong>📚 המלצות ללמידה:</strong> Duolingo (פורטוגזית אירופאית, לא ברזילאית!), Italki לשיעורים פרטיים (~€15/שיעור), פודקסט "Practice Portuguese" בספוטיפיי, Netflix בפורטוגזית עם כתוביות פורטוגזיות.
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TIPS -->
+<div class="section-alt">
+<section id="tips">
+  <div class="section-header">
+    <div class="section-tag">זהירות</div>
+    <h2 class="section-title">טיפים חשובים ומלכודות נפוצות</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card" style="border-color:rgba(229,57,53,0.3);">
+      <div class="card-icon">🚨</div>
+      <div class="card-title">הונאות שכירות</div>
+      <div class="card-text">
+        <strong>מלכודת #1:</strong> בקש לראות הדירה פיזית לפני תשלום. אל תשלם מקדמה לפני חתימת חוזה. בדוק שהמשכיר הוא בעל הנכס (Conservatória do Registo Predial).
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(229,57,53,0.3);">
+      <div class="card-icon">🏦</div>
+      <div class="card-title">מיסוי - שגיאה שתעלה ביוקר</div>
+      <div class="card-text">
+        <strong>NHR:</strong> חייבים להגיש עד 31 מרץ של שנת ההגירה. אם עוברים בנובמבר 2025 - NHR חייב להיות מוגש עד מרץ 2026. יש שנפלו על זה.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <div class="card-title">בירוקרטיה פורטוגזית</div>
+      <div class="card-text">
+        <strong>Cartão de Residência</strong> (תעודת תושב) - הגש בהקדם האפשרי. AIMA (הרשות להגירה) - תורים רבים. קח תור אונליין מיום הגעה. ללא תעודת תושב קשה לשכור דירה לטווח ארוך.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <div class="card-title">ניהול תיק ההשקעות</div>
+      <div class="card-text">
+        עם שינוי תושבות - ייתכן "Exit Tax" בישראל על נכסים מסוימים. מכירת ניירות לפני שינוי תושבות עשויה להיות אסטרטגיה עדיפה. ייעוץ פרטני חובה.
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🇮🇱 → 🇵🇹 ישראל → ליסבון</div>
+    <p class="footer-text" style="margin-top:0.5rem;">המדריך המקיף לישראלים עוברים לליסבון</p>
+    <p class="footer-text" style="margin-top:0.5rem;font-size:0.8rem;">המידע לפי מיטב הידיעה - תמיד בדוק עם אנשי מקצוע מוסמכים לפני החלטות גדולות</p>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#tool" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;">מחשבון מוכנות</a>
+      <a href="#checklist" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;">צ'קליסט</a>
+      <a href="#citizenship" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;">אזרחות</a>
+      <a href="#neighborhoods" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;">שכונות</a>
+      <a href="#calculator" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;">מחשבון עלויות</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<div id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// NAV
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// QUIZ
+const answers = {};
+let currentStep = 1;
+const totalSteps = 8;
+
+function buildStepDots() {
+  const ind = document.getElementById('stepIndicator');
+  ind.innerHTML = '';
+  for(let i=1;i<=totalSteps;i++){
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i===currentStep?' active':(i<currentStep?' done':''));
+    ind.appendChild(d);
+  }
+}
+
+buildStepDots();
+
+function selectOption(step, value, label) {
+  answers[step] = {value, label};
+  document.querySelectorAll(`#q${step} .option-btn`).forEach(b => b.classList.remove('selected'));
+  event.target.classList.add('selected');
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextStep() {
+  if(!answers[currentStep]) return;
+  if(currentStep === totalSteps) {
+    showResults();
+    return;
+  }
+  document.getElementById(`q${currentStep}`).classList.remove('active');
+  currentStep++;
+  document.getElementById(`q${currentStep}`).classList.add('active');
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = currentStep === totalSteps ? 'סיים ←' : 'הבא ←';
+  document.getElementById('prevBtn').style.display = 'block';
+  document.getElementById('stepCounter').textContent = `שאלה ${currentStep} מתוך ${totalSteps}`;
+  document.getElementById('quizProgress').style.width = `${(currentStep/totalSteps)*100}%`;
+  buildStepDots();
+}
+
+function prevStep() {
+  if(currentStep === 1) return;
+  document.getElementById(`q${currentStep}`).classList.remove('active');
+  currentStep--;
+  document.getElementById(`q${currentStep}`).classList.add('active');
+  document.getElementById('nextBtn').disabled = !answers[currentStep];
+  document.getElementById('nextBtn').textContent = currentStep === totalSteps ? 'סיים ←' : 'הבא ←';
+  if(currentStep === 1) document.getElementById('prevBtn').style.display = 'none';
+  document.getElementById('stepCounter').textContent = `שאלה ${currentStep} מתוך ${totalSteps}`;
+  document.getElementById('quizProgress').style.width = `${(currentStep/totalSteps)*100}%`;
+  buildStepDots();
+}
+
+function calcScore() {
+  let score = 0;
+  // Q1 citizenship
+  if(answers[1]?.value === 'citizen') score += 25;
+  else if(answers[1]?.value === 'processing') score += 15;
+  else if(answers[1]?.value === 'eligible') score += 10;
+  else score += 0;
+  // Q2 work
+  if(answers[2]?.value === 'remote_il') score += 15;
+  else if(answers[2]?.value === 'freelance') score += 12;
+  else if(answers[2]?.value === 'pension') score += 15;
+  else score += 8;
+  // Q3 income
+  if(answers[3]?.value === 'high') score += 15;
+  else if(answers[3]?.value === 'good') score += 12;
+  else if(answers[3]?.value === 'mid') score += 8;
+  else score += 3;
+  // Q4 savings
+  if(answers[4]?.value === 'high') score += 15;
+  else if(answers[4]?.value === 'good') score += 12;
+  else if(answers[4]?.value === 'mid') score += 7;
+  else score += 2;
+  // Q5 language
+  if(answers[5]?.value === 'good') score += 10;
+  else if(answers[5]?.value === 'intermediate') score += 7;
+  else if(answers[5]?.value === 'basic') score += 4;
+  else score += 0;
+  // Q7 timeline
+  if(answers[7]?.value === 'year' || answers[7]?.value === 'two_years') score += 5;
+  else if(answers[7]?.value === 'soon') score += 3;
+  // Q8 tax
+  if(answers[8]?.value === 'done') score += 15;
+  else if(answers[8]?.value === 'partial') score += 8;
+
+  return Math.min(score, 100);
+}
+
+function showResults() {
+  document.getElementById('quizBody').style.display = 'none';
+  const r = document.getElementById('results');
+  r.classList.add('show');
+  
+  const score = calcScore();
+  const ring = document.getElementById('scoreRing');
+  ring.style.background = `conic-gradient(var(--accent) ${score * 3.6}deg, var(--border) 0deg)`;
+  document.getElementById('scoreNum').textContent = score;
+  
+  let title, desc;
+  if(score >= 80) { title = '🟢 מוכן מצוין!'; desc = 'יש לך בסיס חזק מאוד. הזמן לעבור לשלב ביצוע.'; }
+  else if(score >= 60) { title = '🟡 מוכן טוב - עם פערים'; desc = 'הכיוון נכון. כמה תחומים דורשים חיזוק לפני המעבר.'; }
+  else if(score >= 40) { title = '🟠 בשלבי הכנה'; desc = 'יש עבודה לפניך, אבל זה בהחלט אפשרי. תכנן עם ציר זמן ברור.'; }
+  else { title = '🔴 מוקדם לקפוץ'; desc = 'כמה תנאי יסוד טרם מוכנים. קח 6-12 חודשים לבנות תשתית.'; }
+  
+  document.getElementById('scoreTitle').textContent = title;
+  document.getElementById('scoreDesc').textContent = desc;
+  
+  // Category scores
+  const cats = [
+    {icon:'🛂', name:'מוכנות משפטית (אזרחות/ויזה)', key:1, max:25},
+    {icon:'💰', name:'מוכנות פיננסית (הכנסה + חסכונות)', key:34, max:30},
+    {icon:'🌍', name:'מוכנות שפתית', key:5, max:10},
+    {icon:'🧾', name:'מוכנות מיסוי', key:8, max:15},
+  ];
+  
+  const catScores = document.getElementById('categoryScores');
+  catScores.innerHTML = '';
+  
+  const catVals = [
+    answers[1]?.value === 'citizen' ? 100 : answers[1]?.value === 'processing' ? 60 : answers[1]?.value === 'eligible' ? 40 : 10,
+    (answers[3]?.value === 'high' ? 50 : answers[3]?.value === 'good' ? 40 : answers[3]?.value === 'mid' ? 25 : 10) + (answers[4]?.value === 'high' ? 50 : answers[4]?.value === 'good' ? 40 : answers[4]?.value === 'mid' ? 25 : 10),
+    answers[5]?.value === 'good' ? 100 : answers[5]?.value === 'intermediate' ? 70 : answers[5]?.value === 'basic' ? 40 : 5,
+    answers[8]?.value === 'done' ? 100 : answers[8]?.value === 'partial' ? 55 : 10,
+  ];
+  
+  ['🛂 מוכנות משפטית','💰 מוכנות פיננסית','🌍 שפה','🧾 מיסוי'].forEach((name,i) => {
+    const val = Math.min(catVals[i], 100);
+    catScores.innerHTML += `<div class="category-score">
+      <div class="cat-icon">${name.split(' ')[0]}</div>
+      <div class="cat-info">
+        <div class="cat-name">${name}</div>
+        <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${val}%"></div></div>
+      </div>
+      <div class="cat-score">${val}%</div>
+    </div>`;
+  });
+  
+  // Roadmap
+  const roadmap = document.getElementById('roadmapCards');
+  const recs = [];
+  
+  if(answers[1]?.value === 'none') recs.push({icon:'🛂', title:'בדוק זכאות לאזרחות', text:'שלב 1 לפני הכל - בדוק אם אתה זכאי לחוק 2013. פנה לעורך דין פורטוגזי לייעוץ ראשוני (לרוב ₪200-400).'});
+  if(answers[8]?.value === 'none') recs.push({icon:'🧾', title:'ייעוץ מס - דחוף', text:'לפני כל מעבר - ייעוץ מס ישראלי ופורטוגזי. NHR חייב להיות מוגש בשנה הראשונה!'});
+  if(answers[5]?.value === 'none') recs.push({icon:'🌍', title:'התחל ללמוד פורטוגזית', text:'Duolingo + Italki. אל תנסה ללמוד ברזילאית - בחר European Portuguese. 30 דקות ביום = בסיסי ב-3 חודשים.'});
+  if(answers[4]?.value === 'low') recs.push({icon:'💰', title:'בנה קרן חירום', text:'מינימום €10,000 נזילים לפני המעבר. שנה ראשונה עם הוצאות הגדרה גבוהות (ריהוט, ביטוח, פיקדון שכירות).'});
+  
+  if(recs.length === 0) recs.push({icon:'🎯', title:'המלצה: קבע ציר זמן', text:'הנתונים שלך טובים - עכשיו הגדר תאריך מדויק ורשימת משימות שבועית כדי לא להישאר בתכנון אינסופי.'});
+  
+  roadmap.innerHTML = '<h3 style="font-weight:700;margin-bottom:1rem;">🗺 המלצות אישיות עבורך</h3>' + recs.map(r => `
+    <div class="result-card">
+      <div class="result-card-title">${r.icon} ${r.title}</div>
+      <p style="color:var(--text-muted);font-size:0.95rem;">${r.text}</p>
+    </div>
+  `).join('');
+}
+
+function resetQuiz() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  currentStep = 1;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('results').classList.remove('show');
+  document.querySelectorAll('.question-block').forEach(q => q.classList.remove('active'));
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = 'הבא ←';
+  document.getElementById('prevBtn').style.display = 'none';
+  document.getElementById('stepCounter').textContent = 'שאלה 1 מתוך 8';
+  document.getElementById('quizProgress').style.width = '12.5%';
+  buildStepDots();
+}
+
+// CHECKLIST
+const checklistState = JSON.parse(localStorage.getItem('lisbon_checklist') || '{}');
+
+function toggleChecklist(header) {
+  header.classList.toggle('open');
+  header.nextElementSibling.classList.toggle('open');
+}
+
+function toggleCheck(item, group, idx) {
+  item.classList.toggle('checked');
+  if(!checklistState[group]) checklistState[group] = {};
+  checklistState[group][idx] = item.classList.contains('checked');
+  localStorage.setItem('lisbon_checklist', JSON.stringify(checklistState));
+  updateChecklistProgress(group);
+}
+
+function updateChecklistProgress(group) {
+  const items = document.querySelectorAll(`[onclick*="'${group}'"]`);
+  const checked = Array.from(items).filter(i => i.classList.contains('checked')).length;
+  const total = items.length;
+  const prog = document.getElementById(`prog-${group}`);
+  const bar = document.getElementById(`bar-${group}`);
+  if(prog) prog.textContent = `${checked}/${total}`;
+  if(bar) bar.style.width = `${(checked/total)*100}%`;
+}
+
+// Restore checklist state
+Object.entries(checklistState).forEach(([group, indices]) => {
+  Object.entries(indices).forEach(([idx, checked]) => {
+    if(checked) {
+      const items = document.querySelectorAll(`[onclick*="'${group}'"]`);
+      if(items[idx]) items[idx].classList.add('checked');
+    }
+  });
+  updateChecklistProgress(group);
+});
+
+// CALCULATOR
+const calcValues = { rent:1500, food:400, dining:300, transport:80, gym:50, cowork:150, travel:100, misc:100 };
+
+function updateCalc(key, val) {
+  calcValues[key] = parseInt(val);
+  document.getElementById(`v-${key}`).textContent = `€${val}`;
+  document.getElementById(`r-${key}`).textContent = `€${val}`;
+  const total = Object.values(calcValues).reduce((a,b) => a+b, 0);
+  document.getElementById('totalCost').textContent = `€${total.toLocaleString()}`;
+  document.getElementById('totalShekel').textContent = `₪${(total * 4).toLocaleString()}`;
+}
+
+// NEIGHBORHOODS
+function showNeigh(id) {
+  document.querySelectorAll('.neighborhood-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// PHRASES
+const phrases = [
+  {he:'שלום / היי', pt:'Olá / Oi', pron:'אולה / אוי'},
+  {he:'תודה', pt:'Obrigado/a', pron:'אובריגאדו/ה'},
+  {he:'בבקשה', pt:'Por favor', pron:'פור פאבור'},
+  {he:'כן / לא', pt:'Sim / Não', pron:'סים / נאאו'},
+  {he:'כמה זה עולה?', pt:'Quanto custa?', pron:'קוואנטו קושטה?'},
+  {he:'אני מתגורר כאן', pt:'Eu moro aqui', pron:'אאו מורו אקי'},
+  {he:'אני לא מבין', pt:'Não entendo', pron:'נאאו אינטנדו'},
+  {he:'היכן...?', pt:'Onde fica...?', pron:'אונדה פיקה?'},
+  {he:'רופא / בית חולים', pt:'Médico / Hospital', pron:'מדיקו / אושפיטל'},
+  {he:'בוקר טוב', pt:'Bom dia', pron:'בום דיה'},
+  {he:'ערב טוב', pt:'Boa tarde/noite', pron:'בואה טארדה/נויטה'},
+  {he:'להתראות', pt:'Até logo', pron:'אטה לוגו'},
+];
+
+document.getElementById('phraseGrid').innerHTML = phrases.map(p => `
+  <div class="phrase-card" title="לחץ להגייה">
+    <div>
+      <div class="phrase-hebrew">${p.he}</div>
+      <div class="phrase-portuguese">${p.pt}</div>
+      <div class="phrase-pronunciation">🔊 ${p.pron}</div>
+    </div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
